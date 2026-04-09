@@ -3,21 +3,12 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 export const config = {
+    // Whichever port you want to run this on
     port: parseInt(process.env.PORT ?? '3000', 10),
-    // hostname: required('FEEDGEN_HOSTNAME'),
 
-    // publisherDid: required('FEEDGEN_PUBLISHER_DID'),
-    // bskyHandle: required('BSKY_HANDLE'),
-    // bskyAppPassword: required('BSKY_APP_PASSWORD'),
+    // Set this to the hostname that you intend to run the service at
+    feed_hostname: process.env.FEEDHOSTNAME!,
 
-    // feedShortName: required('FEEDGEN_FEED_SHORT_NAME'),
-    // feedDisplayName: required('FEEDGEN_FEED_DISPLAY_NAME'),
-    // feedDescription: required('FEEDGEN_FEED_DESCRIPTION'),
-
-    // followedDids: (process.env.FOLLOWED_DIDS ?? '')
-    //     .split(',')
-    //     .map((d) => d.trim())
-    //     .filter(Boolean),
+    // DID of account that publishes the feed
+    did: process.env.DID,
 };
-
-// export const feedUri = `at://${config.publisherDid}/app.bsky.feed.generator/${config.feedShortName}`;
