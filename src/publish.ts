@@ -51,19 +51,21 @@ const publish = async () => {
                         did: `did:web:${config.feed_hostname}`,
                         displayName: config.feed_display_name,
                         description: config.feed_description,
-                        createdAt: new Date().toISOString(),
+                        // createdAt: new Date().toISOString(),
                     },
                 }),
             },
         );
 
-        if (!res.ok) throw new Error(`Login failed: ${res.status}`);
+        if (!res.ok) throw new Error(`Publish failed: ${res.status}`);
 
         const json = await res.json();
 
         console.log('Published', json);
     } catch (err) {
         console.log(err);
+
+        process.exit(1);
     }
 };
 

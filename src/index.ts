@@ -19,16 +19,14 @@ const feed_uri = `at://${config.bluesky_did}/app.bsky.feed.generator/${config.fe
 
 ====================  */
 app.get('/.well-known/did.json', (_req, res) => {
-    const hostname = config.feed_hostname.replace(/^https?:\/\//, '');
-
     res.json({
         '@context': ['https://www.w3.org/ns/did/v1'],
-        id: `did:web:${hostname}`,
+        id: `did:web:${config.feed_hostname}`,
         service: [
             {
                 id: '#bsky_fg',
                 type: 'BskyFeedGenerator',
-                serviceEndpoint: config.feed_hostname,
+                serviceEndpoint: `https://${config.feed_hostname}`,
             },
         ],
     });
@@ -41,10 +39,8 @@ app.get('/.well-known/did.json', (_req, res) => {
 
 ==================== */
 app.get('/xrpc/app.bsky.feed.describeFeedGenerator', (_req, res) => {
-    const hostname = config.feed_hostname.replace(/^https?:\/\//, '');
-
     res.json({
-        did: `did:web:${hostname}`,
+        did: `did:web:${config.feed_hostname}`,
         feeds: [{ uri: feed_uri }],
     });
 });
