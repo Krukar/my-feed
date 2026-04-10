@@ -1,6 +1,6 @@
 {
     "name": "myfeed",
-    "version": "1.0.0",
+    "version": "0.0.2",
     "description": "Bluesky custom feed",
     "license": "ISC",
     "author": "",
@@ -8,7 +8,8 @@
     "main": "index.js",
     "scripts": {
         "build": "tsc",
-        "start": "tsc && node dist/index.js"
+        "start": "tsc && node dist/index.js",
+        "publish": "tsc && node dist/publish.js"
     },
     "dependencies": {
         "cors": "^2.8.6",

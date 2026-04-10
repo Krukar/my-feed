@@ -7,8 +7,7 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-const feed_short_name = 'billy-zane-420';
-const feed_uri = `at://${config.did}/app.bsky.feed.generator/${feed_short_name}`;
+const feed_uri = `at://${config.bluesky_did}/app.bsky.feed.generator/${config.feed_short_name}`;
 
 /* ====================
 
@@ -64,7 +63,7 @@ app.get('/xrpc/app.bsky.feed.getFeedSkeleton', async (req, res) => {
         const result = {
             feed: [
                 {
-                    post: `at://${config.did}/app.bsky.feed.post/3mie7kfhxtc2z`,
+                    post: `at://${config.bluesky_did}/app.bsky.feed.post/3mie7kfhxtc2z`,
                 },
             ],
         };
@@ -103,7 +102,7 @@ app.listen(config.port, () => {
     ║        Bluesky Feed Generator running                 ║
     ╠══════════════════════════════════════════════════════╣
     ║  Port     : ${String(config.port).padEnd(38)}║
-    ║  Feed     : ${feed_short_name.padEnd(38)}║
+    ║  Feed     : ${config.feed_short_name.padEnd(38)}║
     ╚══════════════════════════════════════════════════════╝
       `);
 });

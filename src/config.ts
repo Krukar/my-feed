@@ -3,12 +3,14 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 export const config = {
-    // Whichever port you want to run this on
     port: parseInt(process.env.PORT ?? '3000', 10),
 
-    // Set this to the hostname that you intend to run the service at
     feed_hostname: process.env.FEEDHOSTNAME!,
+    feed_short_name: process.env.FEEDSHORTNAME!,
+    feed_display_name: process.env.FEEDDISPLAYNAME!,
+    feed_description: process.env.FEEDDESCRIPTION!,
 
-    // DID of account that publishes the feed
-    did: process.env.DID,
+    bluesky_did: process.env.BLUESKYDID!, // DID of account that publishes the feed
+    bluesky_handle: process.env.BLUESKYHANDLE!,
+    bluesky_app_password: process.env.BLUESKYAPPPASSWORD!,
 };

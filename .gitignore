@@ -36,3 +36,4 @@ coverage/
 
 # Krukar
 to_do.txt
+*.pem
