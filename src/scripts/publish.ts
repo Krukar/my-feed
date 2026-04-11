@@ -1,24 +1,6 @@
-import { config } from './config';
+import { config } from '../config';
 
-const login = async () => {
-    const res = await fetch(
-        'https://bsky.social/xrpc/com.atproto.server.createSession',
-        {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                identifier: config.bluesky_handle,
-                password: config.bluesky_app_password,
-            }),
-        },
-    );
-
-    if (!res.ok) throw new Error(`Login failed: ${res.status}`);
-
-    const json = await res.json();
-
-    return json as any;
-};
+import login from '../utils/login';
 
 const publish = async () => {
     try {
@@ -51,7 +33,7 @@ const publish = async () => {
                         did: `did:web:${config.feed_hostname}`,
                         displayName: config.feed_display_name,
                         description: config.feed_description,
-                        // createdAt: new Date().toISOString(),
+                        createdAt: new Date().toISOString(),
                     },
                 }),
             },
@@ -63,7 +45,7 @@ const publish = async () => {
 
         console.log('Published', json);
     } catch (err) {
-        console.log(err);
+        console.error(err);
 
         process.exit(1);
     }

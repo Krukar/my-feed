@@ -1,13 +1,23 @@
-What To Do:
+# MyFeed
 
-The list of Post IDs
+## Env Vars
 
-- This is just a JSON file
+PORT - 300
+FEEDHOSTNAME - the domain/subdomain that will be running this app
+FEEDSHORTNAME - The feed Short name ie: the-toronto-mans
+FEEDDISPLAYNAME - The feed display name ie: The Toronto Mans
+FEEDDESCRIPTION - 'The feed description, ie: Hot takes about Toronto
+BLUESKYDID - Bluesky DID
+BLUESKYHANDLE - Bluesky Handle
+BLUESKYAPPPASSWORD - Bluesky App Password
 
-The server for the feed
+## Scripts
 
-- This is just a server running this node app with an nginx proxy and certbot
+publish.ts - Publish or update your Bluesky feed
+unpublish.ts - unpublish your Bluesky feed
 
-Publishing the feed
+## Versions
 
-- You need to fire off a single publish and you can do that with publish.ts
+### 0.1.0
+
+- RC1
