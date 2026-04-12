@@ -37,3 +37,5 @@ coverage/
 # Krukar
 to_do.txt
 *.pem
+
+data/feed.json

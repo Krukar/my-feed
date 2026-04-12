@@ -1,12 +1,13 @@
 {
     "name": "myfeed",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "Bluesky custom feed",
     "license": "MIT",
     "author": "Michael Krukar <krukar@gmail.com> (https://michaelkrukar.com)",
     "scripts": {
         "build": "tsc",
         "start": "tsc && node dist/app.js",
+        "feed": "tsc && node dist/scripts/feed.js",
         "publish": "tsc && node dist/scripts/publish.js",
         "unpublish": "tsc && node dist/scripts/unpublish.js"
     },

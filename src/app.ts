@@ -3,6 +3,8 @@ import cors from 'cors';
 
 import { config } from './config';
 
+import data from '../data/feed.json';
+
 const app = express();
 app.use(cors());
 app.use(express.json());
@@ -10,8 +12,6 @@ app.use(express.json());
 const feed_uri = `at://${config.bluesky_did}/app.bsky.feed.generator/${config.feed_short_name}`;
 
 /* ====================
-
-  Identity
 
   Proves you own the server via DID (Decentralized Identifier)
   Uses did:web:<your-hostname> format
@@ -56,15 +56,10 @@ app.get('/xrpc/app.bsky.feed.describeFeedGenerator', (_req, res) => {
 ==================== */
 app.get('/xrpc/app.bsky.feed.getFeedSkeleton', async (req, res) => {
     try {
-        const result = {
-            feed: [
-                {
-                    post: `at://${config.bluesky_did}/app.bsky.feed.post/3mie7kfhxtc2z`,
-                },
-            ],
-        };
+        // This is an example of a static feed so I just import the JSON file
+        const json = data;
 
-        res.json(result);
+        res.json(json);
     } catch (err) {
         console.error('[getFeedSkeleton] error', err);
 
