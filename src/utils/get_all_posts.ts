@@ -22,6 +22,9 @@ const get_all_posts = async (did: string, jwt: string) => {
         const json: any = await res.json();
 
         for (const item of json.feed) {
+            // Skip replies
+            if (item.reply) continue;
+
             // Skip quotes
             if (item.reason) continue;
 

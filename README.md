@@ -1,6 +1,6 @@
 # MyFeed
 
-- Generate and serve a static Bluesky Feed that serves your Top 10 text only posts sorted by Likes
+- Generate and serve a static Bluesky Feed with custom feed logic
 
 ## How To Start Your Bluesky Top 10 Feed
 
@@ -33,6 +33,14 @@
 Currently the feed displays the top 10 text only posts
 
 ### Versions
+
+#### 0.1.4
+
+- Added avatar to publish
+
+#### 0.1.3
+
+- Removed replies from feed
 
 #### 0.1.2
 

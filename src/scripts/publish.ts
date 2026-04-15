@@ -2,14 +2,18 @@ import { config } from '../config';
 
 import login from '../utils/login';
 
+import get_image_blob from '../utils/get_image_blob';
+
 const publish = async () => {
     try {
         /* ====================
-
-            Login
-
+        
+        Login
+        
         ====================  */
         const { did, accessJwt } = await login();
+
+        const blob = await get_image_blob(accessJwt);
 
         /* ====================
 
@@ -33,6 +37,7 @@ const publish = async () => {
                         did: `did:web:${config.feed_hostname}`,
                         displayName: config.feed_display_name,
                         description: config.feed_description,
+                        avatar: blob,
                         createdAt: new Date().toISOString(),
                     },
                 }),

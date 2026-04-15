@@ -1,6 +1,6 @@
 {
     "name": "myfeed",
-    "version": "0.1.2",
+    "version": "0.1.4",
     "description": "Bluesky custom feed",
     "license": "MIT",
     "author": "Michael Krukar <krukar@gmail.com> (https://michaelkrukar.com)",
